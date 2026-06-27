@@ -1,0 +1,312 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 2px solid #333;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: #ff6b6b;
+    font-size: 2rem;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.grid-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.grid-controls label {
+    font-weight: bold;
+}
+
+.grid-controls input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #ff6b6b;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #ff5252;
+}
+
+/* Main Area */
+.main-area {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+/* Upload Sections */
+.upload-section {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.upload-box {
+    text-align: center;
+}
+
+.upload-box h2 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.upload-box button {
+    margin: 10px 0;
+}
+
+.upload-box p {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Token List */
+.token-list {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.token-list h2 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.token-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 10px;
+    padding: 10px;
+    background-color: #1a1a1a;
+    border-radius: 4px;
+    min-height: 100px;
+}
+
+.token-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #444;
+    cursor: grab;
+    border: 2px solid #666;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.token-icon:hover {
+    transform: scale(1.1);
+    border-color: #ff6b6b;
+}
+
+.token-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.token-icon .placeholder {
+    color: #aaa;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* Battle Map Container */
+.battle-map-container {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+    grid-column: span 1;
+}
+
+.battle-map-container h2 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background-color: #1a1a1a;
+    border: 2px solid #444;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#battleMapCanvas {
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    background-color: #0a0a0a;
+}
+
+/* Distance Info */
+.distance-info {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #1a1a1a;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.distance-info p {
+    margin: 5px 0;
+}
+
+.distance-info span {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+/* Footer */
+.footer {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    border-top: 2px solid #333;
+}
+
+.footer h3 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+}
+
+.footer ol {
+    padding-left: 20px;
+}
+
+.footer li {
+    margin-bottom: 5px;
+    color: #aaa;
+}
+
+/* Grid Lines */
+.grid-line {
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 1;
+}
+
+/* Tokens on Canvas */
+.canvas-token {
+    position: absolute;
+    border-radius: 50%;
+    cursor: move;
+    transition: transform 0.1s;
+    z-index: 10;
+}
+
+.canvas-token:hover {
+    transform: scale(1.1);
+    z-index: 20;
+}
+
+.canvas-token img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .main-area {
+        grid-template-columns: 1fr;
+    }
+    
+    .canvas-wrapper {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .grid-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .canvas-wrapper {
+        height: 400px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

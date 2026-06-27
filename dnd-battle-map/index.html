@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DnD Battle Map - Token Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>DnD Battle Map</h1>
+            <div class="controls">
+                <div class="grid-controls">
+                    <label for="gridSize">Grid Größe (ft):</label>
+                    <input type="number" id="gridSize" value="5" min="1" max="20">
+                    <button id="toggleGrid">Grid an/aus</button>
+                    <button id="clearAll">Alles löschen</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Area -->
+        <main class="main-area">
+            <!-- Battlemap Upload Section -->
+            <section class="upload-section">
+                <div class="upload-box" id="battlemapUpload">
+                    <h2>Battlemap hochladen</h2>
+                    <input type="file" id="battlemapInput" accept="image/*" style="display: none;">
+                    <button onclick="document.getElementById('battlemapInput').click()">
+                        Battlemap auswählen
+                    </button>
+                    <p id="battlemapStatus">Keine Battlemap ausgewählt</p>
+                </div>
+            </section>
+
+            <!-- Token Upload Section -->
+            <section class="upload-section">
+                <div class="upload-box" id="tokenUpload">
+                    <h2>Token hochladen</h2>
+                    <input type="file" id="tokenInput" accept="image/*" style="display: none;">
+                    <button onclick="document.getElementById('tokenInput').click()">
+                        Token auswählen
+                    </button>
+                    <p id="tokenStatus">Kein Token ausgewählt</p>
+                </div>
+            </section>
+
+            <!-- Token List -->
+            <section class="token-list">
+                <h2>Verfügbare Tokens</h2>
+                <div id="tokenPalette" class="token-palette"></div>
+            </section>
+
+            <!-- Battle Map Canvas -->
+            <section class="battle-map-container">
+                <h2>Battle Map</h2>
+                <div class="canvas-wrapper">
+                    <canvas id="battleMapCanvas"></canvas>
+                </div>
+                <div class="distance-info">
+                    <p>Ausgewähltes Token: <span id="selectedTokenName">Keines</span></p>
+                    <p>Abstand zum letzten Token: <span id="distanceDisplay">0 ft</span></p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Instructions -->
+        <footer class="footer">
+            <h3>Anleitung</h3>
+            <ol>
+                <li>Lade eine Battlemap als Bild hoch.</li>
+                <li>Lade Tokens (Spieler/NPCs) als Bilder hoch.</li>
+                <li>Ziehe Tokens aus der Palette auf die Karte.</li>
+                <li>Bewege Tokens durch Drag & Drop (snappt zum Grid).</li>
+                <li>Der Abstand zwischen Tokens wird automatisch in Fuß angezeigt.</li>
+            </ol>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
